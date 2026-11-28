@@ -43,7 +43,7 @@ export default function Bathroom(props) {
                         : <></>
                     }
                     {
-                        props.home.scene_ducha.enable ?
+                        props.home.scene_ducha?.enable ?
                             <div className="homeCardRow alertAnimated">
                                 <div className="roomCardAlertContainer deviceOnline">
                                     Modo ducha activo
