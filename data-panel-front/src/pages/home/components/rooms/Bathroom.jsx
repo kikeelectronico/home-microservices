@@ -20,7 +20,7 @@ export default function Bathroom(props) {
     }
 
   return (
-    props.home?.scene_ducha?.enable ?
+    (props.home?.scene_ducha?.enable || props.home?.thermostat_bathroom?.thermostatMode === "heat") ?
         <div className={"homeCard" + (props.playing ? " homeCardAlphaChannel" : "")} style={{boxShadow: "0 0.1rem 1rem rgba(" + thermostatColor() + ", 0.8)"}}>
             <div className="homeCardTitle">
                 Baño
