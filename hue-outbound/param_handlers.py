@@ -47,6 +47,8 @@ def emergency(hue, hue_service_id, value):
       },
       "color": {"xy": {"x": 0.6845, "y": 0.3064}}
     }
+
+    hue.updateLightService(hue_service_id, hue_service_properties)
   else:
     hue_current_service = hue.getService("light", hue_service_id)
     if "effects_v2" not in hue_current_service:
@@ -69,4 +71,10 @@ def emergency(hue, hue_service_id, value):
       }
     }
 
-  hue.updateLightService(hue_service_id, hue_service_properties)
+    hue.updateLightService(hue_service_id, hue_service_properties)
+
+    hue_service_properties = {
+      "dimming": {"brightness": 22}
+    }
+
+    hue.updateLightService(hue_service_id, hue_service_properties)
