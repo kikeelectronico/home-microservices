@@ -41,9 +41,16 @@ class TaskSchedulerService:
             assert_pass = False
             break
         if assert_pass:
-          self.homeware.execute(
-            task["target"]["device_id"],
-            task["target"]["param"],
-            task["target"]["value"]
-          )
+          target = task["target"]
+          if "topic" in target:
+            payload = target.get("payload", "")
+            if not isinstance(payload, str):
+              payload = json.dumps(payload)
+            self.mqtt_client.publish(target["topic"], payload)
+          else:
+            self.homeware.execute(
+              target["device_id"],
+              target["param"],
+              target["value"]
+            )
         self.tasks.remove(task)
