@@ -29,7 +29,6 @@ from domains.notification.message.battery import BatteryNotificationMessageHandl
 from domains.notification.message.power_alert import PowerAlertNotificationMessageHandler
 from domains.notification.message.water_leak import WaterLeakNotificationMessageHandler
 from domains.notification.voice.battery import BatteryNotificationVoiceHandler
-from domains.notification.voice.calendar_event import CalendarEventVoiceHandler
 from domains.notification.voice.night_time import NightTimeVoiceNotificationHandler
 from domains.notification.voice.oscillation import OscillationNotificationVoiceHandler
 from domains.notification.voice.power_alert import PowerAlertNotificationVoiceHandler
@@ -145,8 +144,6 @@ def low_priority_handlers() -> List[Handler]:
         BatteryNotificationMessageHandler(),
         PowerAlertNotificationMessageHandler(),
         WaterLeakNotificationMessageHandler(),
-        # Temporary voice debug rule for calendar start and end events.
-        CalendarEventVoiceHandler(),
         BatteryNotificationVoiceHandler(),
         NightTimeVoiceNotificationHandler(),
         OscillationNotificationVoiceHandler(),
