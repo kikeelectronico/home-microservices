@@ -5,6 +5,7 @@ from datetime import datetime
 
 from constants import (
   CALENDAR_INTERVAL,
+  EVENT_ENDED_TOPIC,
   EVENT_STARTED_TOPIC,
   TASK_TOPIC,
   TODAY_REQUEST_TOPIC,
@@ -59,30 +60,50 @@ class CalendarInflowService:
     tasks = {}
     for event in events:
       start = event.get("start", {})
-      if event.get("status") == "cancelled" or "dateTime" not in start:
+      end = event.get("end", {})
+      if (
+        event.get("status") == "cancelled"
+        or "dateTime" not in start
+        or "dateTime" not in end
+      ):
         continue
 
-      starts_at = self._parse_datetime(start["dateTime"])
-      if starts_at <= now:
-        continue
+      start_time = self._parse_datetime(start["dateTime"])
+      end_time = self._parse_datetime(end["dateTime"])
+      event_id = f"calendar:{event['calendarId']}:{event['id']}:{start['dateTime']}"
+      event_payload = {
+        "id": event.get("id"),
+        "name": event.get("summary", "(sin título)"),
+        "calendar_id": event["calendarId"],
+        "calendar_name": event["calendarName"],
+        "start": start["dateTime"],
+        "end": end["dateTime"]
+      }
 
-      task_id = f"calendar:{event['calendarId']}:{event['id']}:{start['dateTime']}"
-      tasks[task_id] = {
-        "action": "set",
-        "id": task_id,
-        "time": starts_at.timestamp(),
-        "asserts": [],
-        "target": {
-          "topic": EVENT_STARTED_TOPIC,
-          "payload": {
-            "id": event.get("id"),
-            "name": event.get("summary", "(sin título)"),
-            "calendar_id": event["calendarId"],
-            "calendar_name": event["calendarName"],
-            "start": start["dateTime"]
+      if start_time > now:
+        tasks[event_id] = {
+          "action": "set",
+          "id": event_id,
+          "time": start_time.timestamp(),
+          "asserts": [],
+          "target": {
+            "topic": EVENT_STARTED_TOPIC,
+            "payload": event_payload
           }
         }
-      }
+
+      if end_time > now:
+        end_task_id = f"{event_id}:end"
+        tasks[end_task_id] = {
+          "action": "set",
+          "id": end_task_id,
+          "time": end_time.timestamp(),
+          "asserts": [],
+          "target": {
+            "topic": EVENT_ENDED_TOPIC,
+            "payload": event_payload
+          }
+        }
 
     for task_id in self.scheduled_task_ids - tasks.keys():
       self.mqtt_client.publish(TASK_TOPIC, json.dumps({
