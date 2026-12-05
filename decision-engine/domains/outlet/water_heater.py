@@ -11,7 +11,9 @@ class WaterHeaterOutlethHandler:
             ((event.get("device_id") == "scene_power_prealert" and \
             event.get("param") == "enable") or \
             (event.get("device_id") == "fc553d8b-1f45-4337-84ab-5c80a84e61ff_1" and \
-            event.get("param") == "isRunning"))
+            event.get("param") == "isRunning") or \
+            (event.get("device_id") == "scene_saving_session" and \
+            event.get("param") == "enable"))
 
     def handle(self, event: dict, context: Context) -> List[dict]:
 
@@ -82,5 +84,12 @@ class WaterHeaterOutlethHandler:
                         "param": "on",
                         "value": desired_on
                     })
-
+        elif event.get("device_id") == "scene_saving_session":
+            actions.append({
+                "type": "device_param_update",
+                "device_id": "b0e9f8e8-e670-4f6f-a697-a45014d08b4b_1",
+                "param": "on",
+                "value": not event.get("value")
+            })
+            
         return actions
