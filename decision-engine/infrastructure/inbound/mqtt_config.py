@@ -1,4 +1,6 @@
 TOPICS = [
+    "calendar/event/started",
+    "calendar/event/ended",
     "device/interruptor_prueba/on",
     "device/06612edc-4b7c-4ef3-9f3c-157b9d482f8c/occupancy",
     "device/ee2fcd12-9b2e-478f-826f-a4a5447d3a27/occupancy",
@@ -34,6 +36,7 @@ TOPICS = [
     "device/scene_power_prealert/enable",
     "device/scene_power_alert/enable",
     "device/scene_ducha/enable",
+    "device/scene_saving_session/enable",
     "device/fc553d8b-1f45-4337-84ab-5c80a84e61ff_1/isRunning",
     "oscillation/+/+",
     "device/+/currentSensorStateData",
