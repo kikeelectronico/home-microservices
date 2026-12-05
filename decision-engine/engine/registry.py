@@ -29,7 +29,6 @@ from domains.notification.message.battery import BatteryNotificationMessageHandl
 from domains.notification.message.power_alert import PowerAlertNotificationMessageHandler
 from domains.notification.message.water_leak import WaterLeakNotificationMessageHandler
 from domains.notification.voice.battery import BatteryNotificationVoiceHandler
-from domains.notification.voice.calendar_event import CalendarEventVoiceHandler
 from domains.notification.voice.night_time import NightTimeVoiceNotificationHandler
 from domains.notification.voice.oscillation import OscillationNotificationVoiceHandler
 from domains.notification.voice.power_alert import PowerAlertNotificationVoiceHandler
@@ -49,6 +48,7 @@ from domains.scenes.awake import AwakeSceneHandler
 from domains.scenes.dim import DimSceneHandler
 from domains.scenes.power_alert import PowerAlertSceneHandler
 from domains.scenes.power_prealert import PowerPrealertSceneHandler
+from domains.scenes.saving_session import SavingSessionSceneHandler
 from domains.scenes.sensors import SensorsSceneHandler
 from domains.scenes.shower import ShowerSceneHandler
 from domains.scenes.shower_informed import ShowerInformedSceneHandler
@@ -107,6 +107,7 @@ def high_priority_handlers() -> List[Handler]:
         # DimSceneHandler(),
         # PowerAlertSceneHandler(),
         # PowerPrealertSceneHandler(),
+        # SavingSessionSceneHandler(),
         # SensorsSceneHandler(),
         # ShowerInformedSceneHandler(),
         # ShowerInitiatedSceneHandler(),
@@ -145,8 +146,6 @@ def low_priority_handlers() -> List[Handler]:
         BatteryNotificationMessageHandler(),
         PowerAlertNotificationMessageHandler(),
         WaterLeakNotificationMessageHandler(),
-        # Temporary voice debug rule for calendar start and end events.
-        CalendarEventVoiceHandler(),
         BatteryNotificationVoiceHandler(),
         NightTimeVoiceNotificationHandler(),
         OscillationNotificationVoiceHandler(),
@@ -167,6 +166,7 @@ def low_priority_handlers() -> List[Handler]:
         DimSceneHandler(),
         PowerAlertSceneHandler(),
         PowerPrealertSceneHandler(),
+        SavingSessionSceneHandler(),
         SensorsSceneHandler(),
         ShowerInformedSceneHandler(),
         ShowerInitiatedSceneHandler(),
