@@ -48,6 +48,7 @@ from domains.scenes.awake import AwakeSceneHandler
 from domains.scenes.dim import DimSceneHandler
 from domains.scenes.power_alert import PowerAlertSceneHandler
 from domains.scenes.power_prealert import PowerPrealertSceneHandler
+from domains.scenes.saving_session import SavingSessionSceneHandler
 from domains.scenes.sensors import SensorsSceneHandler
 from domains.scenes.shower import ShowerSceneHandler
 from domains.scenes.shower_informed import ShowerInformedSceneHandler
@@ -106,6 +107,7 @@ def high_priority_handlers() -> List[Handler]:
         # DimSceneHandler(),
         # PowerAlertSceneHandler(),
         # PowerPrealertSceneHandler(),
+        # SavingSessionSceneHandler(),
         # SensorsSceneHandler(),
         # ShowerInformedSceneHandler(),
         # ShowerInitiatedSceneHandler(),
@@ -164,6 +166,7 @@ def low_priority_handlers() -> List[Handler]:
         DimSceneHandler(),
         PowerAlertSceneHandler(),
         PowerPrealertSceneHandler(),
+        SavingSessionSceneHandler(),
         SensorsSceneHandler(),
         ShowerInformedSceneHandler(),
         ShowerInitiatedSceneHandler(),
