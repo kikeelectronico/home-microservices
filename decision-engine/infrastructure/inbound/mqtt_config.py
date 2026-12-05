@@ -1,4 +1,6 @@
 TOPICS = [
+    "calendar/event/started",
+    "calendar/event/ended",
     "device/interruptor_prueba/on",
     "device/06612edc-4b7c-4ef3-9f3c-157b9d482f8c/occupancy",
     "device/ee2fcd12-9b2e-478f-826f-a4a5447d3a27/occupancy",
