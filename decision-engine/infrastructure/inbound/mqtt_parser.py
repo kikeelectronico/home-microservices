@@ -17,6 +17,7 @@ def mqtt_to_event(topic: str, payload: str) -> Dict[str, Any]:
     if topic.startswith("calendar/event/"):
         _, _, event_state = topic.split("/")
         value = payload_parser(payload)
+        
         if isinstance(value, dict):
             return {
                 "type": f"calendar_event_{event_state}",
