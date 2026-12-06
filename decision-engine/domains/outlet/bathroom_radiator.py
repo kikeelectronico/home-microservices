@@ -1,3 +1,4 @@
+import logging
 from typing import List
 
 from shared.context import Context
@@ -23,19 +24,49 @@ class BathroomRadiatorOutlethHandler:
 
         def shouldHeat(context, thermostat_id, radiator_id, sensor_id = None, rule_14 = False):
             current_thermostat_mode = context.get(thermostat_id, "thermostatMode")
-            current_thermostat_temperature_ambient = context.get(thermostat_id, "thermostatTemperatureAmbient")
-            current_thermostat_temperature_setpoint = context.get(thermostat_id, "thermostatTemperatureSetpoint")
-            current_sensor_open = context.get(sensor_id, "openPercent") == 100 if not sensor_id is None else False
-            if (current_thermostat_mode == "heat" and not current_sensor_open) or rule_14:
-                desired_set_point = current_thermostat_temperature_setpoint if not rule_14 else 14
-                if current_thermostat_temperature_ambient < desired_set_point:
-                    return True
-                elif current_thermostat_temperature_ambient > desired_set_point:
+            if not rule_14:
+                if current_thermostat_mode is None:
+                    logging.warning("Cannot evaluate bathroom heating: thermostat mode is unavailable")
+                    return None
+                if current_thermostat_mode != "heat":
                     return False
-                else:
-                    return context.get(radiator_id, "on")
+
+            if sensor_id is not None and not rule_14:
+                sensor_open_percent = context.get(sensor_id, "openPercent")
+                if not isinstance(sensor_open_percent, (int, float)):
+                    logging.warning("Cannot evaluate bathroom heating: door sensor state is unavailable")
+                    return None
+                if sensor_open_percent == 100:
+                    return False
+
+            if rule_14:
+                desired_set_point = 14
             else:
+                desired_set_point = context.get(thermostat_id, "thermostatTemperatureSetpoint")
+                if not isinstance(desired_set_point, (int, float)):
+                    logging.warning(
+                        "Cannot evaluate bathroom heating: invalid setpoint %r",
+                        desired_set_point
+                    )
+                    return None
+
+            current_thermostat_temperature_ambient = context.get(thermostat_id, "thermostatTemperatureAmbient")
+            if not isinstance(current_thermostat_temperature_ambient, (int, float)):
+                logging.warning(
+                    "Cannot evaluate bathroom heating: invalid ambient temperature %r",
+                    current_thermostat_temperature_ambient
+                )
+                return None
+
+            if current_thermostat_temperature_ambient < desired_set_point:
+                return True
+            if current_thermostat_temperature_ambient > desired_set_point:
                 return False
+            radiator_on = context.get(radiator_id, "on")
+            if not isinstance(radiator_on, bool):
+                logging.warning("Cannot evaluate bathroom heating: radiator state is unavailable")
+                return None
+            return radiator_on
 
         if event.get("device_id") == "scene_power_prealert":
             if event.get("value"):
@@ -49,6 +80,8 @@ class BathroomRadiatorOutlethHandler:
                         })
             else:
                 desired_on = shouldHeat(context, "thermostat_bathroom", "9339195d-75c3-4fc1-aeac-03f8af899e40_1")
+                if desired_on is None:
+                    return actions
                 if context.get("9339195d-75c3-4fc1-aeac-03f8af899e40_1", "on") != desired_on:
                     if desired_on:
                         if not context.get("scene_saving_session", "enable"):
@@ -69,6 +102,8 @@ class BathroomRadiatorOutlethHandler:
                         })
         else:
             desired_on = shouldHeat(context, "thermostat_bathroom", "9339195d-75c3-4fc1-aeac-03f8af899e40_1")
+            if desired_on is None:
+                return actions
             if context.get("9339195d-75c3-4fc1-aeac-03f8af899e40_1", "on") != desired_on:
                 if desired_on:
                     if not context.get("scene_saving_session", "enable"):
