@@ -43,7 +43,7 @@ def test_update_if_due_fetches_calendar_and_updates_timestamp(calendar_service, 
 
 
 def test_update_if_due_skips_calendar_before_interval(calendar_service, monkeypatch):
-    monkeypatch.setattr(service.time, "time", lambda: CALENDAR_INTERVAL)
+    monkeypatch.setattr(service.time, "time", lambda: CALENDAR_INTERVAL - 1)
 
     calendar_service.update_if_due()
 
