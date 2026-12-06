@@ -21,4 +21,12 @@ class KitchenColorLightHandler:
             }
         })
 
+        if not event.get("value"):
+            actions.append({
+                "type": "device_param_update",
+                "device_id": "hue_15",
+                "param": "brightness",
+                "value": 22
+            })
+
         return actions
