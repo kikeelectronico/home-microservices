@@ -15,7 +15,13 @@ def on_connect(client, userdata, flags, reason_code, properties):
 def on_message(client, userdata, message):
   message_handler = userdata.get("message_handler")
   if message_handler is not None:
-    message_handler(message.topic, message.payload)
+    try:
+      message_handler(message.topic, message.payload)
+    except Exception:
+      logging.exception(
+        "Unhandled error processing MQTT message on topic %s",
+        message.topic
+      )
 
 # Reconnect if MQTT disconnects unexpectedly
 def on_disconnect(client, userdata, disconnect_flags, rc, properties):
