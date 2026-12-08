@@ -66,17 +66,17 @@ class TimerService:
       self.just_executed = hour
       self._update_astro_data()
       self.homeware.execute("scene_circadian_controller_enable", "enable", True)
-    elif hour == "08:30:00" and not hour == self.just_executed:
-      self.just_executed = hour
-      weekday = today.weekday()
-      if weekday in [0,1,2,3,4] and self.homeware.get("switch_at_home", "on") and (not self.homeware.get("scene_on_vacation", "enable")):
-        if self.homeware.get("scene_winter", "enable"):
-          self.homeware.execute("thermostat_dormitorio", "thermostatTemperatureSetpoint", 21)
-          self.homeware.execute("thermostat_dormitorio", "thermostatMode", "heat")
-          self.homeware.execute("thermostat_livingroom", "thermostatTemperatureSetpoint", 22)
-          self.homeware.execute("thermostat_livingroom", "thermostatMode", "heat")
-          self.homeware.execute("thermostat_bathroom", "thermostatTemperatureSetpoint", 21)
-          self.homeware.execute("thermostat_bathroom", "thermostatMode", "heat")
+    # elif hour == "08:30:00" and not hour == self.just_executed:
+    #   self.just_executed = hour
+    #   weekday = today.weekday()
+    #   if weekday in [0,1,2,3,4] and self.homeware.get("switch_at_home", "on") and (not self.homeware.get("scene_on_vacation", "enable")):
+    #     if self.homeware.get("scene_winter", "enable"):
+    #       # self.homeware.execute("thermostat_dormitorio", "thermostatTemperatureSetpoint", 21)
+    #       # self.homeware.execute("thermostat_dormitorio", "thermostatMode", "heat")
+    #       self.homeware.execute("thermostat_livingroom", "thermostatTemperatureSetpoint", 22)
+    #       self.homeware.execute("thermostat_livingroom", "thermostatMode", "heat")
+    #       # self.homeware.execute("thermostat_bathroom", "thermostatTemperatureSetpoint", 21)
+    #       # self.homeware.execute("thermostat_bathroom", "thermostatMode", "heat")
     elif hour == "08:55:00" and not hour == self.just_executed:
       self.just_executed = hour
       weekday = today.weekday()
@@ -87,28 +87,30 @@ class TimerService:
       weekday = today.weekday()
       if weekday in [0,1,2,3,4] and self.homeware.get("switch_at_home", "on") and (not self.homeware.get("scene_on_vacation", "enable")):
         if self.homeware.get("scene_winter", "enable"):
-          self.homeware.execute("thermostat_dormitorio", "thermostatTemperatureSetpoint", 20)
-          self.homeware.execute("thermostat_dormitorio", "thermostatMode", "heat")
-          self.homeware.execute("thermostat_livingroom", "thermostatTemperatureSetpoint", 22)
-          self.homeware.execute("thermostat_bathroom", "thermostatTemperatureSetpoint", 21)
-    elif hour == "10:00:00" and not hour == self.just_executed:
-      self.just_executed = hour
-      weekday = today.weekday()
-      if (weekday in [5,6] or self.homeware.get("scene_on_vacation", "enable")) and self.homeware.get("switch_at_home", "on"):
-        if self.homeware.get("scene_winter", "enable"):
-          self.homeware.execute("thermostat_dormitorio", "thermostatTemperatureSetpoint", 21)
-          self.homeware.execute("thermostat_dormitorio", "thermostatMode", "heat")
+          # self.homeware.execute("thermostat_dormitorio", "thermostatTemperatureSetpoint", 20)
+          # self.homeware.execute("thermostat_dormitorio", "thermostatMode", "heat")
           self.homeware.execute("thermostat_livingroom", "thermostatTemperatureSetpoint", 22)
           self.homeware.execute("thermostat_livingroom", "thermostatMode", "heat")
-          self.homeware.execute("thermostat_bathroom", "thermostatTemperatureSetpoint", 21)
-          self.homeware.execute("thermostat_bathroom", "thermostatMode", "heat")
+          # self.homeware.execute("thermostat_bathroom", "thermostatTemperatureSetpoint", 21)
+          # self.homeware.execute("thermostat_bathroom", "thermostatMode", "heat")
+    # elif hour == "10:00:00" and not hour == self.just_executed:
+    #   self.just_executed = hour
+    #   weekday = today.weekday()
+    #   if (weekday in [5,6] or self.homeware.get("scene_on_vacation", "enable")) and self.homeware.get("switch_at_home", "on"):
+    #     if self.homeware.get("scene_winter", "enable"):
+    #       # self.homeware.execute("thermostat_dormitorio", "thermostatTemperatureSetpoint", 21)
+    #       # self.homeware.execute("thermostat_dormitorio", "thermostatMode", "heat")
+    #       self.homeware.execute("thermostat_livingroom", "thermostatTemperatureSetpoint", 22)
+    #       self.homeware.execute("thermostat_livingroom", "thermostatMode", "heat")
+    #       # self.homeware.execute("thermostat_bathroom", "thermostatTemperatureSetpoint", 21)
+    #       # self.homeware.execute("thermostat_bathroom", "thermostatMode", "heat")
     elif hour == "10:30:00" and not hour == self.just_executed:
       self.just_executed = hour
       weekday = today.weekday()
       if weekday in [0,1,2,3,4] and self.homeware.get("switch_at_home", "on") and (not self.homeware.get("scene_on_vacation", "enable")):
         if self.homeware.get("c8bd20a2-69a5-4946-b6d6-3423b560ffa9", "brightness") < 20 and self.homeware.get("c8bd20a2-69a5-4946-b6d6-3423b560ffa9", "occupancy") == "OCCUPIED":
           self.alert.voice("Poca luz.")
-    elif hour == "12:00:00" and not hour == self.just_executed:
+    elif hour == "11:00:00" and not hour == self.just_executed:
       self.just_executed = hour
       if self.homeware.get("switch_at_home", "on") and (not self.homeware.get("scene_on_vacation", "enable")):
         if self.homeware.get("scene_dim", "enable") and self.homeware.get("c8bd20a2-69a5-4946-b6d6-3423b560ffa9", "occupancy") == "OCCUPIED":
@@ -116,24 +118,27 @@ class TimerService:
       weekday = today.weekday()
       if (weekday in [5,6] or self.homeware.get("scene_on_vacation", "enable")) and self.homeware.get("switch_at_home", "on"):
         if self.homeware.get("scene_winter", "enable"):
-          self.homeware.execute("thermostat_dormitorio", "thermostatTemperatureSetpoint", 20)
+          # self.homeware.execute("thermostat_dormitorio", "thermostatTemperatureSetpoint", 20)
+          # self.homeware.execute("thermostat_dormitorio", "thermostatMode", "heat")
           self.homeware.execute("thermostat_livingroom", "thermostatTemperatureSetpoint", 22)
-          self.homeware.execute("thermostat_bathroom", "thermostatTemperatureSetpoint", 21)
+          self.homeware.execute("thermostat_livingroom", "thermostatMode", "heat")
+          # self.homeware.execute("thermostat_bathroom", "thermostatTemperatureSetpoint", 21)
+          # self.homeware.execute("thermostat_bathroom", "thermostatMode", "heat")
     elif hour == "16:00:00" and not hour == self.just_executed:
       self.just_executed = hour
       weekday = today.weekday()
       if weekday in [0,1,2,3,4] and self.homeware.get("switch_at_home", "on") and (not self.homeware.get("scene_on_vacation", "enable")):
         if self.homeware.get("c8bd20a2-69a5-4946-b6d6-3423b560ffa9", "brightness") < 20 and self.homeware.get("c8bd20a2-69a5-4946-b6d6-3423b560ffa9", "occupancy") == "OCCUPIED":
           self.alert.voice("Poca luz.")
-    elif hour == "22:00:00" and not hour == self.just_executed:
+    elif hour == "23:00:00" and not hour == self.just_executed:
       self.just_executed = hour
       if self.homeware.get("scene_winter", "enable"):
-        self.homeware.execute("thermostat_dormitorio", "thermostatTemperatureSetpoint", 19)
-        self.homeware.execute("thermostat_dormitorio", "thermostatMode", "heat")
+        # self.homeware.execute("thermostat_dormitorio", "thermostatTemperatureSetpoint", 19)
+        # self.homeware.execute("thermostat_dormitorio", "thermostatMode", "heat")
         self.homeware.execute("thermostat_livingroom", "thermostatTemperatureSetpoint", 21)
         self.homeware.execute("thermostat_bathroom", "thermostatMode", "off")
       self.homeware.execute("scene_dim","enable",True)
-    elif hour == "23:00:00" and not hour == self.just_executed:
+    elif hour == "23:59:00" and not hour == self.just_executed:
       self.just_executed = hour
       if self.homeware.get("scene_winter", "enable"):
         self.homeware.execute("thermostat_livingroom", "thermostatMode", "off")

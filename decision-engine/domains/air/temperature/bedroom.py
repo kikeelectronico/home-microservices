@@ -66,7 +66,7 @@ class BedroomAirTemperatureHandler:
                 "type": "device_param_update",
                 "device_id": "thermostat_dormitorio",
                 "param": "thermostatMode",
-                "value": "heat" if context.get("scene_winter", "enable") else "off"
+                "value": "off"
             })
 
         return actions
