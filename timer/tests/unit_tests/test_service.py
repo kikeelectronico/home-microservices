@@ -1,3 +1,5 @@
+import pytest
+
 from constants import HEARTBEAT_TOPIC
 import service
 
