@@ -1,5 +1,6 @@
 import json
 import logging
+import time
 
 from shutdown import stop_requested, wait_for_stop
 import state_handlers
@@ -21,6 +22,7 @@ class IkeaOutboundService:
       wait_for_stop(1)
 
   def _handle_message(self, topic, payload):
+    logging.info("RX %s %s", topic, payload)
     # Validate payload
     try:
       payload = json.loads(payload)
@@ -34,6 +36,11 @@ class IkeaOutboundService:
 
     ikea_id = topic.split("/")[1]
     self._handle_state(ikea_id, payload)
+
+    ikea_id = topic.split("/")[1]
+    start = time.monotonic()
+    self._handle_state(ikea_id, payload)
+    logging.info("DONE %s in %.2fs", ikea_id, time.monotonic() - start)
 
   def _handle_state(self, ikea_id, state):
     for required_paths, handler in STATE_HANDLERS.items():
