@@ -34,8 +34,8 @@ class IkeaOutboundService:
       logging.warning("Invalid payload type on %s: %r", topic, payload)
       return
 
-    ikea_id = topic.split("/")[1]
-    self._handle_state(ikea_id, payload)
+    # ikea_id = topic.split("/")[1]
+    # self._handle_state(ikea_id, payload)
 
     ikea_id = topic.split("/")[1]
     start = time.monotonic()
