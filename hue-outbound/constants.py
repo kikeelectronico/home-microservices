@@ -8,3 +8,5 @@ ENV_VARS = [
 ]
 
 SERVICE_NAME = "hue-outbound"
+
+TOPIC_PARAMS = ("on", "brightness", "color", "currentToggleSettings")
