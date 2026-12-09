@@ -1,6 +1,5 @@
 import json
 import logging
-import time
 
 from shutdown import stop_requested, wait_for_stop
 import state_handlers
@@ -22,19 +21,31 @@ class IkeaOutboundService:
       wait_for_stop(1)
 
   def _handle_message(self, topic, payload):
-    # Validate payload
+    parts = topic.split("/")
+    ikea_id = parts[1]
     try:
-      payload = json.loads(payload)
+      value = json.loads(payload)
     except (json.JSONDecodeError, TypeError):
       logging.warning("Invalid JSON payload on %s: %r", topic, payload)
       return
 
-    if not isinstance(payload, dict):
-      logging.warning("Invalid payload type on %s: %r", topic, payload)
-      return
+    if len(parts) == 3:
+      # Subtopic: se construye el JSON parcial
+      param = parts[2]
+      if isinstance(value, dict) and param in value:
+        value = value[param]
+      state = {param: value}
+    else:
+      # Topic raíz: llega JSON completo
+      if not isinstance(value, dict):
+        logging.warning("Invalid payload type on %s: %r", topic, value)
+        return
+      state = value
 
-    ikea_id = topic.split("/")[1]
-    self._handle_state(ikea_id, payload)
+    try:
+      self._handle_state(ikea_id, state)
+    except Exception:
+      logging.exception("Error handling %s", topic)
 
   def _handle_state(self, ikea_id, state):
     for required_paths, handler in STATE_HANDLERS.items():
