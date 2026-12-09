@@ -90,9 +90,11 @@ def light(homeware, service, device_id_service_id):
       if hue_brightness != homeware.get(device_id, "brightness"):
         homeware.execute(device_id, "brightness", hue_brightness)
     if "color_temperature" in service:
-      hue_mirek = service["color_temperature"]["mirek"]
-      hue_color_temperature = round(1000000 / hue_mirek)
-      homeware_color = homeware.get(device_id, "color")
-      homeware_color_temperature = homeware_color.get("temperatureK")
-      if homeware_color_temperature and hue_color_temperature != homeware_color_temperature:
-        homeware.execute(device_id, "color", {"temperatureK": hue_color_temperature})
+      hue_mirek = service["color_temperature"].get("mirek")
+      if isinstance(hue_mirek, (int, float)) and hue_mirek > 0:
+        homeware_color = homeware.get(device_id, "color")
+        homeware_k = homeware_color.get("temperatureK") if isinstance(homeware_color, dict) else None
+        if isinstance(homeware_k, (int, float)) and homeware_k > 0:
+          # Compare in mirek, the unit Hue uses, to avoid K <-> mirek rounding drift
+          if hue_mirek != round(1000000 / homeware_k):
+            homeware.execute(device_id, "color", {"temperatureK": round(1000000 / hue_mirek)})
