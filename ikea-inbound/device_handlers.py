@@ -112,32 +112,35 @@ def air_purifier(homeware, data):
       homeware.execute(data["id"], "currentSensorStateData", homeware_current_sensors_state_data)
   if "fanMode" in attributes:
     ikea_fan_mode = attributes.get("fanMode", None)
-    homeware_current_mode_settings = homeware.get(data["id"], "currentModeSettings")["Modo"]
-    if "Modo" in homeware_current_mode_settings:
-      homeware_mode = homeware_current_mode_settings["Modo"]
-      match ikea_fan_mode:
-        case "off":
-          if homeware_mode != "Apagado":
-            homeware.execute(data["id"], "currentModeSettings", {"Modo": "Apagado"})
-        case "auto":
-          if homeware_mode != "Automático":
-            homeware.execute(data["id"], "currentModeSettings", {"Modo": "Automático"})
-        case "on":
-          if homeware_mode != "Manual":
-            homeware.execute(data["id"], "currentModeSettings", {"Modo": "Manual"})
-        case "low" | "medium" | "high":
-          if "motorState" in attributes:
+    homeware_current_mode_settings = homeware.get(data["id"], "currentModeSettings")
+    homeware_mode = (
+      homeware_current_mode_settings.get("Modo")
+      if isinstance(homeware_current_mode_settings, dict)
+      else None
+    )
+    match ikea_fan_mode:
+      case "off":
+        if homeware_mode != "Apagado":
+          homeware.execute(data["id"], "currentModeSettings", {"Modo": "Apagado"})
+      case "auto":
+        if homeware_mode != "Automático":
+          homeware.execute(data["id"], "currentModeSettings", {"Modo": "Automático"})
+      case "on":
+        if homeware_mode != "Manual":
+          homeware.execute(data["id"], "currentModeSettings", {"Modo": "Manual"})
+      case "low" | "medium" | "high":
+        if "motorState" in attributes:
+          new_homeware_fan_speed = "Baja"
+          motor_state = attributes["motorState"]
+          if motor_state == 10 or motor_state == 20:
             new_homeware_fan_speed = "Baja"
-            motor_state = attributes["motorState"]
-            if motor_state == 10 or motor_state == 20:
-              new_homeware_fan_speed = "Baja"
-            elif motor_state == 30:
-              new_homeware_fan_speed = "Media"
-            elif motor_state == 40 or motor_state == 50:
-              new_homeware_fan_speed = "Alta"
-            homeware_fan_speed = homeware.get(data["id"], "currentFanSpeedSetting")
-            if new_homeware_fan_speed != homeware_fan_speed:
-              homeware.execute(data["id"], "currentFanSpeedSetting", new_homeware_fan_speed)
+          elif motor_state == 30:
+            new_homeware_fan_speed = "Media"
+          elif motor_state == 40 or motor_state == 50:
+            new_homeware_fan_speed = "Alta"
+          homeware_fan_speed = homeware.get(data["id"], "currentFanSpeedSetting")
+          if new_homeware_fan_speed != homeware_fan_speed:
+            homeware.execute(data["id"], "currentFanSpeedSetting", new_homeware_fan_speed)
 
 
 def environment_sensor(homeware, data):
