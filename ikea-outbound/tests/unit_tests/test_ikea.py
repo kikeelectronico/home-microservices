@@ -77,16 +77,19 @@ def test_update_device_sends_attribute_patch(bridge, status, expected, mocker, m
 
 
 def test_update_device_handles_connection_error(bridge, mocker, monkeypatch, caplog):
-    monkeypatch.setattr(ikea.requests, "patch", mocker.MagicMock(side_effect=requests.ConnectionError()))
+    monkeypatch.setattr(
+        ikea.requests, "patch", mocker.MagicMock(side_effect=requests.ConnectionError("refused"))
+    )
 
     assert bridge.updateDeviceAttribute("device-1", "isOn", False) is False
-    assert "Connection error" in caplog.text
+    assert "Fail to update the IKEA device device-1" in caplog.text
+    assert "refused" in caplog.text
 
 
-def test_update_device_propagates_http_error_from_response(bridge, mocker, monkeypatch):
+def test_update_device_handles_http_error_from_response(bridge, mocker, monkeypatch, caplog):
     response = mocker.MagicMock()
     response.raise_for_status.side_effect = requests.HTTPError("bad response")
     monkeypatch.setattr(ikea.requests, "patch", mocker.MagicMock(return_value=response))
 
-    with pytest.raises(requests.HTTPError, match="bad response"):
-        bridge.updateDeviceAttribute("device-1", "isOn", False)
+    assert bridge.updateDeviceAttribute("device-1", "isOn", False) is False
+    assert "bad response" in caplog.text
