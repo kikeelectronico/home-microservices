@@ -1,6 +1,7 @@
 import json
 import logging
 
+from constants import TOPIC_PARAMS
 import param_handlers
 from shutdown import stop_requested, wait_for_stop
 
@@ -38,27 +39,31 @@ class HueOutboundService:
       for service in hue_device["services"]:
         if service.get("rtype", "none") == "light":
           self.service_id_device_id[hue_v1_device_id] = service["rid"]
-          self.topics.append("device/hue_" + hue_v1_device_id)
+          for param in TOPIC_PARAMS:
+            self.topics.append(f"device/hue_{hue_v1_device_id}/{param}")
 
   def run(self):
     while not stop_requested():
       wait_for_stop(1)
 
   def _handle_message(self, topic, payload):
-    # Validate payload
+    parts = topic.split("/")
+    if len(parts) != 3:
+      logging.warning("Unexpected topic %s", topic)
+      return
+    _, homeware_device_id, param = parts
+
     try:
-      payload = json.loads(payload)
-    except json.JSONDecodeError:
+      value = json.loads(payload)
+    except (json.JSONDecodeError, TypeError):
       logging.warning("Invalid JSON payload on %s: %r", topic, payload)
       return
 
-    if not isinstance(payload, dict):
-      logging.warning("Invalid payload type on %s: %r", topic, payload)
-      return
+    # Accept both the bare value and {"param": value}
+    if isinstance(value, dict) and param in value:
+      value = value[param]
 
-    homeware_device_id = topic.split("/")[1]
-    for param, value in payload.items():
-      self._handle_param(homeware_device_id, param, value)
+    self._handle_param(homeware_device_id, param, value)
 
   def _handle_param(self, homeware_device_id, param, value):
     # Get param handler
