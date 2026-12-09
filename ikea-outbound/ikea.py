@@ -62,7 +62,7 @@ class Ikea:
       response = requests.patch(url, json=payload, headers=headers, verify=False, timeout=REQUEST_TIMEOUT)
       response.raise_for_status()
       return response.status_code == 202
-    except (requests.ConnectionError, requests.Timeout) as exception:
-        logging.warning("Fail to update the IKEA device %s. Connection error.", device_id)
+    except requests.RequestException as exception:
+        logging.warning("Fail to update the IKEA device %s: %s", device_id, exception)
         return False
       

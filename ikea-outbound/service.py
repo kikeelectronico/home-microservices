@@ -6,15 +6,17 @@ import state_handlers
 
 
 STATE_HANDLERS = {
-  ("currentModeSettings", "currentFanSpeedSetting"): state_handlers.air_purifier,
-  ("on",): state_handlers.on
+  "on": state_handlers.on,
+  "currentModeSettings": state_handlers.air_purifier,
+  "currentFanSpeedSetting": state_handlers.air_purifier
 }
 
 
 class IkeaOutboundService:
 
-  def __init__(self, ikea):
+  def __init__(self, ikea, homeware):
     self.ikea = ikea
+    self.homeware = homeware
 
   def run(self):
     while not stop_requested():
@@ -22,33 +24,26 @@ class IkeaOutboundService:
 
   def _handle_message(self, topic, payload):
     parts = topic.split("/")
-    ikea_id = parts[1]
+    if len(parts) != 3:
+      logging.warning("Unexpected topic %s", topic)
+      return
+    _, ikea_id, param = parts
+
     try:
       value = json.loads(payload)
     except (json.JSONDecodeError, TypeError):
-      logging.warning("Invalid JSON payload on %s: %r", topic, payload)
-      return
-
-    if len(parts) == 3:
-      # Subtopic: se construye el JSON parcial
-      param = parts[2]
-      if isinstance(value, dict) and param in value:
-        value = value[param]
-      state = {param: value}
-    else:
-      # Topic raíz: llega JSON completo
-      if not isinstance(value, dict):
-        logging.warning("Invalid payload type on %s: %r", topic, value)
-        return
-      state = value
+      # Cadenas sin comillas (p. ej. Media)
+      value = payload.decode("utf-8", errors="replace") if isinstance(payload, bytes) else payload
+    if isinstance(value, dict) and param in value:
+      value = value[param]
 
     try:
-      self._handle_state(ikea_id, state)
+      self._handle_state(ikea_id, {param: value})
     except Exception:
       logging.exception("Error handling %s", topic)
 
   def _handle_state(self, ikea_id, state):
-    for required_paths, handler in STATE_HANDLERS.items():
-      if all(path in state for path in required_paths):
-        handler(self.ikea, ikea_id, state)
+    for param, handler in STATE_HANDLERS.items():
+      if param in state:
+        handler(self.ikea, self.homeware, ikea_id, state)
         return

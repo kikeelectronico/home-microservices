@@ -1,7 +1,22 @@
 import logging
 
+PURIFIER_PARAMS = ("currentModeSettings", "currentFanSpeedSetting")
 
-def air_purifier(ikea, ikea_id, state):
+
+def air_purifier(ikea, homeware, ikea_id, state):
+  # Complete the parameter that did not arrive from Homeware
+  for param in PURIFIER_PARAMS:
+    if param not in state:
+      value = homeware.get(ikea_id, param)
+      if value is None:
+        logging.warning(
+          "Cannot complete '%s' for IKEA device %s, skipping",
+          param,
+          ikea_id
+        )
+        return
+      state[param] = value
+
   current_mode_settings = state.get("currentModeSettings")
   if not isinstance(current_mode_settings, dict):
     logging.warning(
@@ -38,7 +53,7 @@ def air_purifier(ikea, ikea_id, state):
       ikea.updateDeviceAttribute(ikea_id, "fanMode", "on")
 
 
-def on(ikea, ikea_id, state):
+def on(ikea, homeware, ikea_id, state):
   is_on = state.get("on")
   if not isinstance(is_on, bool):
     logging.warning("Invalid 'on' value for IKEA device %s: %r", ikea_id, is_on)

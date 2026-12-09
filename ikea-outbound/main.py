@@ -1,6 +1,7 @@
 import logging
 
 from constants import TOPICS
+from homeware import Homeware
 from ikea import Ikea
 from mqtt import set_mqtt_client
 from service import IkeaOutboundService
@@ -29,7 +30,8 @@ def main():
 
   # Instantiate objects
   ikea = Ikea(settings.ikea_host, settings.ikea_token)
-  service = IkeaOutboundService(ikea)
+  homeware = Homeware(settings.homeware_api_url, settings.homeware_api_key)
+  service = IkeaOutboundService(ikea, homeware)
   mqtt_client = set_mqtt_client(
     settings.mqtt_host,
     settings.mqtt_port,
