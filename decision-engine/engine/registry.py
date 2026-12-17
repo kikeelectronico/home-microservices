@@ -4,6 +4,7 @@ from domains.air.quality.bathroom import BathroomAirQualityHandler
 from domains.air.quality.livingroom import LivingroomAirQualityHandler
 from domains.air.temperature.bathroom import BathroomAirTemperatureHandler
 from domains.air.temperature.bedroom import BedroomAirTemperatureHandler
+from domains.air.temperature.livingroom_air_conditioner import LivingroomAirConditionerHandler
 from domains.air.temperature.livingroom import LivingroomAirTemperatureHandler
 from domains.light.bathroom import BathroomLightHandler
 from domains.light.bathroom_brightness import BathroomBrightnessLightHandler
@@ -63,6 +64,7 @@ def high_priority_handlers() -> List[Handler]:
         # LivingroomAirQualityHandler(),
         # BathroomAirTemperatureHandler(),
         # BedroomAirTemperatureHandler(),
+        # LivingroomAirConditionerHandler(),
         # LivingroomAirTemperatureHandler(),
         BathroomBrightnessLightHandler(),
         BathroomColorLightHandler(),
@@ -122,6 +124,7 @@ def low_priority_handlers() -> List[Handler]:
         LivingroomAirQualityHandler(),
         BathroomAirTemperatureHandler(),
         BedroomAirTemperatureHandler(),
+        LivingroomAirConditionerHandler(),
         LivingroomAirTemperatureHandler(),
         # BathroomBrightnessLightHandler(),
         # BathroomColorLightHandler(),
