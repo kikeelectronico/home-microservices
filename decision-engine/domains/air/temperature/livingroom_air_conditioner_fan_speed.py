@@ -33,23 +33,23 @@ class LivingroomAirConditionerFanSpeedHandler:
             current_fan_speed = context.get("ac_001", "currentFanSpeedSetting")
             match current_fan_speed:
                 case "Alta":
-                    if temperature_error >= 1.5:
+                    if temperature_error >= 1:
                         desired_fan_speed = "Alta"
-                    elif temperature_error >= 0.5:
+                    elif temperature_error >= 0.2:
                         desired_fan_speed = "Media"
                     else:
                         desired_fan_speed = "Baja"
                 case "Media":
-                    if temperature_error >= 2:
+                    if temperature_error >= 1.5:
                         desired_fan_speed = "Alta"
-                    elif temperature_error >= 0.5:
+                    elif temperature_error >= 0.2:
                         desired_fan_speed = "Media"
                     else:
                         desired_fan_speed = "Baja"
                 case _:
-                    if temperature_error >= 2.5:
+                    if temperature_error >= 1.5:
                         desired_fan_speed = "Alta"
-                    elif temperature_error >= 1.5:
+                    elif temperature_error >= 0.8:
                         desired_fan_speed = "Media"
                     else:
                         desired_fan_speed = "Baja"
