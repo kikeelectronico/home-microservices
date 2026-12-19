@@ -38,12 +38,12 @@ class LivingroomAirConditionerFanSpeedHandler:
                     else:
                         desired_fan_speed = "Media"
                 case "Media":
-                    if temperature_error > 0:
+                    if temperature_error > 0.2:
                         desired_fan_speed = "Alta"
-                    elif temperature_error >= -0.2:
+                    elif temperature_error >= 0.1:
                         desired_fan_speed = "Media"
-                    else:
-                        desired_fan_speed = "Baja"
+                    # else:
+                    #     desired_fan_speed = "Baja"
                 case _:
                     if temperature_error > 0:
                         desired_fan_speed = "Alta"
