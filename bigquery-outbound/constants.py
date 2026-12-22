@@ -27,5 +27,6 @@ TOPICS = [
 	"device/scene_awake/enable",
 	"device/c8bd20a2-69a5-4946-b6d6-3423b560ffa9/brightness",
 	"device/e5e5dd62-a2d8-40e1-b8f6-a82db6ed84f4/openPercent",
-	"device/e6c2e2bd-5057-49bc-821f-a4b10e415ac6/openPercent"
+	"device/e6c2e2bd-5057-49bc-821f-a4b10e415ac6/openPercent",
+	"device/b0e9f8e8-e670-4f6f-a697-a45014d08b4b_1/isRunning"
 ]
