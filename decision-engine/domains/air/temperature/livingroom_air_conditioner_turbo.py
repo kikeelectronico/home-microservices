@@ -31,11 +31,13 @@ class LivingroomAirConditionerTurboHandler:
                     temperature_error = thermostat_temperature_ambient - thermostat_temperature_setpoint
 
                 if temperature_error <= 0:
+                    currentToggleSettings = context.get("ac_001", "currentToggleSettings")
+                    currentToggleSettings["Turbo"]  = False
                     actions.append({
                         "type": "device_param_update",
                         "device_id": "ac_001",
                         "param": "currentToggleSettings",
-                        "value": {"Turbo": False}
+                        "value": currentToggleSettings
                     })
 
         return actions
