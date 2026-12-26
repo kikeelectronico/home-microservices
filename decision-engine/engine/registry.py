@@ -5,6 +5,7 @@ from domains.air.quality.livingroom import LivingroomAirQualityHandler
 from domains.air.temperature.bathroom import BathroomAirTemperatureHandler
 from domains.air.temperature.bedroom import BedroomAirTemperatureHandler
 from domains.air.temperature.livingroom_air_conditioner_fan_speed import LivingroomAirConditionerFanSpeedHandler
+from domains.air.temperature.livingroom_air_conditioner_follow_me import LivingroomAirConditionerFollowMeHandler
 from domains.air.temperature.livingroom_air_conditioner_turbo import LivingroomAirConditionerTurboHandler
 from domains.air.temperature.livingroom_air_conditioner import LivingroomAirConditionerHandler
 from domains.air.temperature.livingroom import LivingroomAirTemperatureHandler
@@ -67,6 +68,7 @@ def high_priority_handlers() -> List[Handler]:
         # BathroomAirTemperatureHandler(),
         # BedroomAirTemperatureHandler(),
         # LivingroomAirConditionerFanSpeedHandler(),
+        # LivingroomAirConditionerFollowMeHandler(),
         # LivingroomAirConditionerTurboHandler(),
         # LivingroomAirConditionerHandler(),
         # LivingroomAirTemperatureHandler(),
@@ -129,6 +131,7 @@ def low_priority_handlers() -> List[Handler]:
         BathroomAirTemperatureHandler(),
         BedroomAirTemperatureHandler(),
         LivingroomAirConditionerFanSpeedHandler(),
+        LivingroomAirConditionerFollowMeHandler(),
         LivingroomAirConditionerTurboHandler(),
         LivingroomAirConditionerHandler(),
         LivingroomAirTemperatureHandler(),
