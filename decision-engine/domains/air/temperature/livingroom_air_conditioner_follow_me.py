@@ -16,8 +16,8 @@ class LivingroomAirConditionerFollowMeHandler:
         
         if event.get("value") == "off":
             currentToggleSettings["Follow me"]  = False
-        elif event.get("value") == "heat":
-            currentToggleSettings["Follow me"]  = True
+        # elif event.get("value") == "heat":
+        #     currentToggleSettings["Follow me"]  = True
 
         actions.append({
             "type": "device_param_update",
